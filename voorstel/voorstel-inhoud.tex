@@ -1,84 +1,183 @@
 %---------- Inleiding ---------------------------------------------------------
 
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
-
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+Tijdens de opleiding Toegepaste Informatica komt NestJS aan bod. Daarnaast bestaan er verschillende alternatieven die ook binnen professionele softwareontwikkeling gebruikt worden, waaronder Express, Fastify en Hono \autocite{Stack2026}. Voor softwareontwikkelaars die de hiernet benoemde opleiding volgen, is het daarom interessant om te weten welke framework het meest geschikt is voor een bepaald project. Hierbij spelen onder andere de architectuur, performantie, het resourceverbruik en de integratie met databanken een rol.
 
+Deze bachelorproef richt zich op softwareontwikkelaars die de opleiding Toegepaste Informatica volgen of gevolgd hebben en TypeScript willen gebruiken voor de ontwikkeling van backendapplicaties en REST API's.
+
+\subsection{Probleembeschrijving}
+Hoewel NestJS, Express, Fastify en Hono gebruikt kunnen worden om vergelijkbare REST API's te ontwikkelen, verschillen ze op het vlak van architectuur en ingebouwde functionaliteiten. Daardoor is het niet vanzelfsprekend om te bepalen welk framework het meest geschikt is voor een bepaald project.
+
+Er bestaan al vergelijkende onderzoeken naar Node.js frameworks, maar deze bespreken niet allemaal dezelfde frameworks of onderzoeksomstandigheden. Zo vergelijken \textcite{Zima2024} Express en NestJS aan de hand van twee applicaties (een in elk van de net vernoemde frameworks) die CRUD-operaties ondersteunen, terwijl \textcite{Alasmar2025} Express, Fastify en NestJS onderzoekt binnen een cloudomgeving. Een vergelijking van de vier gekozen frameworks binnen dezelfde TypeScript REST API opstelling, zowel met als zonder databank-interactie, kan bijkomende inzichten opleveren.
+
+\subsection{Hoofdonderzoeksvraag}
+Hoe verhouden NestJS, Express, Fastify en Hono zich tot elkaar op het vlak van architectuur, performantie en resourceverbruik bij de ontwikkeling van TypeScript REST API's met en zonder databank-interactie?
+
+\subsection{Deelvragen en doelstellingen}
+De deelvragen worden opgesplitst in een probleem- en oplossingsdomein.
+
+\subsubsection{Probleemdomein}
+Deelvraag 1: Welke architecturale en technische eigenschappen onderscheiden NestJS, Express, Fastify en Hono van elkaar?
 \begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
+    \item Doelstelling: De architectuur, werking en belangrijkste functionaliteiten van de vier frameworks beschrijven en vergelijken.
 \end{itemize}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+Deelvraag 2: In welke mate worden NestJS, Express, Fastify en Hono gebruikt binnen professionele softwareontwikkeling?
+\begin{itemize}
+    \item Doelstelling: Een beeld vormen van de populariteit en het gebruik van de vier frameworks.
+\end{itemize}
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+Deelvraag 3: Welke mogelijkheden bieden de vier frameworks op het vlak van databank-integratie?
+\begin{itemize}
+    \item Doelstelling: De beschikbare mogelijkheden en eventuele beperkingen van de vier frameworks onderzoeken.
+\end{itemize}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\subsubsection{Oplossingsdomein}
+Deelvraag 4: Welke verschillen vertonen NestJS, Express, Fastify en Hono op het vlak van responstijd en throughput bij identieke REST API-verzoeken?
+\begin{itemize}
+    \item Doelstelling: De performantie van de vier frameworks meten en vergelijken aan de hand van gecontroleerde benchmarktests.
+\end{itemize}
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+Deelvraag 5: Hoe verschillen NestJS, Express, Fastify en Hono in CPU- en RAM-verbruik bij het verwerken van REST API-verzoeken met en zonder databank-interactie?
+\begin{itemize}
+    \item Doelstelling: Het resourceverbruik van de vier frameworks meten en vergelijken onder dezelfde testomstandigheden.
+\end{itemize}
 
 %---------- Stand van zaken ---------------------------------------------------
 
-\section{Literatuurstudie}%
-\label{sec:literatuurstudie}
+\section{Stand van zaken}%
+\label{sec:standVanZaken}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Node.js en TypeScript}
+Node.js is een JavaScript runtime omgeving die toelaat om JavaScript buiten een browser uit te voeren. Hierdoor kan JavaScript gebruikt worden voor server-side toepassingen, waaronder backendapplicaties en REST API's \autocite{node2026}.
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+TypeScript is een programmeertaal die verder bouwt op JavaScript. Het voegt types toe, waardoor softwareontwikkelaars mogelijke fouten sneller kunnen detecteren \autocite{Bierman2014, ts2026}.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Deze technologieën vormen de basis van de vier frameworks die in deze bachelorproef onderzocht zullen worden.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+\subsection{Architectuur van de frameworks}
+NestJS, Express, Fastify en Hono bieden mogelijkheden om HTTP-verzoeken te verwerken en REST API's te ontwikkelen. Ze verschillen wel in hun architecturale structuur en ingebouwde functionaliteiten.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+NestJS maakt gebruik van modules, controllers en providers en ondersteunt dependency injection. Hierdoor kunnen applicaties volgens een vaste structuur opgebouwd worden. NestJS gebruikt standaard Express als onderliggende HTTP-adapter, maar kan ook Fastify gebruiken \autocite{nestjs2026}.
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+Express is een minimalistische framework waarbij de ontwikkelaar zelf kan bepalen hoe de applicatie wordt georganiseerd. In deze framework staan routing en middleware centraal \autocite{express2026}.
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+Fastify richt zich op performante requestingverwerking en maakt gebruik van schema-gebaseerde validatie \autocite{fastify2026}.
+
+Hono is een lightweight framwork dat gebruikmaakt van Web Standards. Het ondersteund verschillende JavaScript runtimes en kan via een Node.js adapter uitgevoerd worden op Node.js \autocite{Hono2026}.
+
+\subsection{Gebruik binnen professionele softwareontwikkeling}
+Naast de technische eigenschappen is ook het gebruik van de frameworks binnen de professionele wereld belangrijk. De Stack Overflow Developer Survey kan hiervoor een indicatie geven \autocite{Stack2026}. Deze enquête haalt gegevens op over de technologieën die ontwikkelaars gebruiken en biedt zo een beeld van de populariteit van de verschillende frameworks. Tussen de vier gekozen frameworks komt volgens de enquête Express het meest voor en Hono het minst \autocite{Stack2026}.
+
+Deze resultaten geven enkel de antwoorden weer van de deelnemers aan de enquête en vormen niet noodzakelijk een representatieve weergave van de volledige professionele sector. Hierdoor moeten de resultaten kritisch benaderd worden.
+
+\subsection{Databank-integratie}
+Bij de ontwikkeling van REST API's is het vaak noodzakelijk om gegevens op te slaan en op te halen uit een databank.
+
+Een Object-Relational Mapper (ORM) is een tool dat een soort brug vormt tussen een databank en een applicatie. Een ORM vertaalt de data uit de databank naar data dat kan gebruikt worden in een applicatie \autocite{prisma2026}.
+
+\subsection{Performantie en resourceverbruik}
+Bij het vergelijken van backendframeworks zijn performantie en resourceverbruik belangrijke benchmarks. 
+
+De responstijd is een getal dat de tijd toont tussen het sturen van een request en het verkrijgen van een antwoord op de verstuurde request \autocite{Hoorn2007}. Throughput is in andere woorden de capaciteit van een systeem. Het geeft aan hoeveel verzoeken een systeem binnen een bepaalde tijd kan verwerken \autocite{Hoorn2007}.
+
+Het CPU- en RAM-verbruik geven een inzicht in de hoeveelheid systeembronnen een framework verbruikt.
+
+Deze objectieve meetwaarden kunnen gebruikt worden om de performantie van de verschillende frameworks onderling te vergelijken.
+
+\subsection{Besluit}
+Uit de bestaande literatuur blijkt dat er al vergelijkingen bestaan tussen de verschillende Node.js frameworks. Deze onderzoeken bieden nuttige inzichten, maar behandelen niet dezelfde frameworks en onderzoeksomstandigheden als dit onderzoek.
+
+Door de vier frameworks onder dezelfde testomstandigheden te vergelijken, wordt een aanvullende technische vergelijking opgesteld.
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Dit onderzoek zal een vergelijkende studie zijn met een praktisch luik. Het onderzoek bestaat uit vijf opeenvolgende fases.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\subsection{Fase 1: Literatuuronderzoek}
+In de eerste fase wordt bestaande vakliteratuur en officiële documentatie verzameld en bestudeerd.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+Hierbij worden de architectuur, technische eigenschappen en databank-integratie van NestJS, Express, Fastify en Hono in meer detail onderzocht dan in sectie \ref{sec:standVanZaken}. Daarnaast worden bestaande vergelijkende onderzoeken bestudeerd om de resultaten en gebruikte testmethoden vast te stellen.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+Deze fase wordt geschat op een week tot twee weken te duren.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\subsection{Fase 2: Ontwikkeling van de REST API's}
+In de tweede fase worden vier vergelijkende REST API's ontwikkeld, telkens met een andere framework.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+Om de vergelijking zo eerlijk mogelijk te maken, worden volgende zaken overal hetzelfde gebruikt:
+\begin{itemize}
+    \item Programmeertaal: TypeScript
+    \item Runtime: dezelfde Node.js versie
+    \item Databank: PostgreSQL
+    \item ORM: Prisma
+    \item Databankstructuur en testgegevens
+    \item Endpoints en domeinlogica
+    \item Functionaliteiten van de API's
+\end{itemize}
+
+Voor elk framework wordt een CRUD-applicatie ontwikkeld. Hierbij is het mogelijk om producten aan te maken, op te vragen, aan te passen en te verwijderen. De vier applicaties gebruiken dezelfde endpoints, domeinlogica en testgegevens.
+
+Voor NestJS wordt de standaard Express-adapter gebruikt. NestJS gebruikt hierdoor Express voor onderliggende HTTP-verwerking, terwijl de applicatie zelf gebruikmaakt van de architectuur en functionaliteiten van NestJS. De Express implementatie wordt afzonderlijk van NestJS ontwikkeld. Fastify en Hono worden met hun eigen framework functionaliteiten geïmplementeerd. Voor Hono wordt de Node.js adapter gebruikt zodat alle implementaties op dezelfde runtime draaien.
+
+Deze fase wordt geschat op drie tot vier weken te duren.
+
+\subsection{Fase 3: Opzetten van de testomgeving}
+Vervolgens wordt een testomgeving opgezet waarin de vier API's onder dezelfde omstandigheden getest kunnen worden.
+
+Voor het opzetten van de testomgeving wordt gebruikgemaakt van Docker en Docker Compose \autocite{Docker2026}. De API's worden afzonderlijk getest, zodat ze elkaars resultaten niet beïnvloeden. Elke API krijgt een eigen, identiek geconfigureerde PostgreSQL-databank.
+
+Om de vergelijking zo eerlijk mogelijk te maken, worden dezelfde CPU- en RAM-limieten, Node.js-versie en databankconfiguratie gebruikt voor alle API's. Ook de testgegevens en andere relevante instellingen blijven hetzelfde.
+
+Deze fase wordt geschat op een tot twee weken te duren.
+\subsection{Fase 4: Benchmarking}
+In deze fase worden de vier API's getest met behulp van Grafana k6 \autocite{Grafana2026}. Dit is een tool waarmee gecontroleerde belastingstesten uitgevoerd kunnen worden.
+
+Er worden twee soorten testscenario's uitgevoerd:
+\begin{itemize}
+    \item Verzoeken zonder databank-interactie, waarbij de API een vast antwoord teruggeeft.
+    \item Verzoeken met databank-interactie, waarbij de API gegevens uit de PostgreSQL databank ophaalt of aanpast.
+\end{itemize}
+
+Tijdens de tests worden volgende meetpunten bijgehouden:
+\begin{itemize}
+    \item Responstijd: de gemiddelde responstijd en de 95e percentielresponstijd (p95)
+    \item Throughput: het aantal verwerkte verzoeken per seconde
+    \item CPU-verbruik: de hoeveelheid CPU-capaciteit die de API-container gebruikt
+    \item RAM-verbruik: de hoeveelheid werkgeheugen die de API-container gebruikt.
+\end{itemize}
+
+Het CPU- en RAM-verbruik wordt gemonitord met Docker-statistieken. Hierbij wordt het verbruik van de API-container afzonderlijk bijgehouden van dat van de databankcontainer.
+
+De belastingstesten worden uitgevoerd met dezelfde testinstellingen voor elk framework en worden meerdere keren uitgevoerd.
+
+Deze fase wordt geschat op twee tot drie weken te duren.
+
+\subsection{Fase 5: Analyse en vergelijking}
+In de laatste fase worden de resultaten van het literatuuronderzoek en het praktische onderzoek samen bekeken. De meetresultaten worden verwerkt in grafieken en tabellen. Vervolgens worden de verschillen tussen de frameworks geanalyseerd en geïnterpreteerd.
+
+Deze fase wordt geschat op een tot twee weken te duren.
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Het verwachte resultaat van deze bachelorproef is een technisch onderbouwde vergelijking van NestJS, Express, Fastify en Hono.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+Er worden vier werkende TypeScript REST API's ontwikkeld met dezelfde functionaliteiten en databank. De API's en de PostgreSQL-databank worden uitgevoerd in een Docker-omgeving. Hierdoor kan een reproduceerbare testomgeving opgezet worden waarin de frameworks onder dezelfde omstandigheden getest worden.
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
+De performantie en het resourceverbruik worden onderzocht aan de hand van gecontroleerde benchmarktests. De meetresultaten worden voorgesteld in grafieken en tabellen.
+
+Voor de responstijd wordt bijvoorbeeld een grafiek opgesteld waarbij de vier frameworks met elkaar vergeleken worden. De horizontale as bevat de verschillende frameworks en de verticale as geeft de responstijd in milliseconden weer. Dit gebeurt apart voor verzoeken zonder databank-interactie en verzoeken met databank-interactie.
+
+Daarnaast worden grafieken opgesteld voor het CPU- en RAM-verbruik. Hierbij worden de frameworks op de horizontale as getoond en wordt het gemeten resourceverbruik op de verticale as geplaatst. De resultaten worden per testscenario vergeleken.
+
+Er wordt verwacht dat de frameworks verschillende resultaten zullen halen op het vlak van performantie en resourceverbruik. Door hun verschillende architecturen en ingebouwde functionaliteiten kunnen er verschillen ontstaan tussen de frameworks. De uiteindelijke conclusies worden gebaseerd op de resultaten van het onderzoek.
+
+De meerwaarde van deze bachelorproef is een vergelijking waarbij de frameworks onder dezelfde omstandigheden onderzocht worden. Hierdoor krijgen studenten Toegepaste Informatica een beter inzicht in de verschillen tussen de frameworks en kunnen ze hun keuze voor een bepaald project beter onderbouwen.
+
+De conclusie zal aangeven welke sterke punten en welke beperkingen de frameworks hebben. 
 
