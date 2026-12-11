@@ -1,0 +1,52 @@
+%==============================================================================
+% Sjabloon onderzoeksvoorstel bachproef
+%==============================================================================
+% Gebaseerd op document class `hogent-article'
+% zie <https://github.com/HoGentTIN/latex-hogent-article>
+
+% Voor een voorstel in het Engels: voeg de documentclass-optie [english] toe.
+% Let op: kan enkel na toestemming van de bachelorproefcoördinator!
+\documentclass{hogent-article}
+
+% Invoegen bibliografiebestand
+\addbibresource{voorstel.bib}
+\usepackage{xcolor}
+\usepackage{soul}
+
+% Informatie over de opleiding, het vak en soort opdracht
+\studyprogramme{Professionele bachelor toegepaste informatica}
+\course{Bachelorproef}
+\assignmenttype{Onderzoeksvoorstel}
+
+\academicyear{2026-2027}
+
+% TODO: Werktitel
+\title{Een vergelijkende studie van NestJS, Express, Fastify en Hono voor de ontwikkeling en deployement van TypeScript REST API's.}
+
+\author{Béatrice Ilie}
+\email{beatrice.ilie@student.hogent.be}
+
+% TODO: Geef de co-promotor op
+\supervisor[Co-promotor]{Nog geen co-promotor}
+%(Synalco, \href{mailto:sigrid.beekman@synalco.be}{sigrid.beekman@synalco.be})
+
+\projectrepo{https://github.com/beatriceilie/latex-hogent-bachproef-BI}
+
+\specialisation{Full-stack development}
+\keywords{API's, backend-development, Node.js, NestJS, Express, Fastify}
+
+\begin{document}
+
+\begin{abstract}
+Dit onderzoeksvoorstel beschrijft een vergelijkende studie van vier Node.js frameworks: NestJS, Express, Fastify en Hono, voor de ontwikkeling van TypeScript REST API's. Hoewel deze frameworks vergelijkbare toepassingen mogelijk maken, verschillen ze op het vlak van architectuur, performantie en resourceverbruik. De centrale onderzoeksvraag richt zich op hoe de vier frameworks tegenover elkaar staan wat betreft REST API-verzoeken met en zonder databankinteractie. Het voorgesteld onderzoek bestaat uit een literatuurstudie en een praktisch vergelijkend onderzoek. Hiervoor worden vier REST API's ontwikkeld met dezelfde functionaliteiten en technologieën, waaronder PostgreSQL en Prisma. Vervolgens worden ze onder dezelfde omstandigheden getest in een Docker-omgeving met behulp van Grafana k6. Daarbij worden responstijd, throughput en CPU- en RAM-verbruik gemeten en vergeleken. Het resultaat is een technisch onderbouwde vergelijking die studenten Toegepaste Informatica helpt de verschillen tussen de frameworks beter te begrijpen en een geïnformeerde keuze te maken voor hun projecten.
+\end{abstract}
+
+\tableofcontents
+
+% De hoofdtekst van het voorstel zit in een apart bestand, zodat het makkelijk
+% kan opgenomen worden in de bijlagen van de bachelorproef zelf.
+\input{voorstel-inhoud}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}
